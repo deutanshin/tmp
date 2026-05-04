@@ -183,27 +183,7 @@ npm run dev          # 17779 포트는 package.json 스크립트에 박혀 있�
 
 확인: http://localhost:17779
 
-## (옵션) Docker로 MySQL 띄우기
 
-`docker-compose.yml`을 그대로 두긴 했지만, 기본 흐름에서는 사용하지 않습니다.
-Docker Desktop이 정상 동작하는 환경이라면 MariaDB 대신 다음으로 대체할 수 있습니다.
-
-```powershell
-docker compose up -d db
-```
-
-이 경우 `.env`의 `MYSQL_PORT`를 `17777`로 (compose의 host 포트) 다시 바꾸세요.
-
-## 트러블슈팅 메모
-
-- **`mysqlclient`** 빌드 실패 → MSYS2 Python에서 GCC 헤더 충돌. **PyMySQL**로 대체했고
-  `config/settings.py`에서 `pymysql.install_as_MySQLdb()`로 호환 처리.
-- **`cryptography`** 도 같은 이유로 미설치. 그래서 인증 플러그인은 `mysql_native_password`만
-  사용합니다 (`caching_sha2_password`는 RSA 교환에 cryptography 필요). MariaDB는 이게 기본.
-- **CORS** 는 `.env`의 `CORS_ALLOWED_ORIGINS` 로 제어. 기본 `http://localhost:17779`.
-- **시간대**: Django 설정 `TIME_ZONE = "Asia/Seoul"`. `datetime-local` 입력값은 KST로 해석됩니다.
-- **3306 포트 충돌**: 다른 MySQL/MariaDB가 떠있는지 확인. 공존시키려면 my.ini의
-  `port=`를 바꾸고 `.env`의 `MYSQL_PORT`도 같이 맞추세요.
 
 ## 자주 쓰는 명령
 
